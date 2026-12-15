@@ -1,0 +1,1707 @@
+```html
+<!DOCTYPE html>
+<html lang="kk" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English A2 — Интерактивті Тест Платформасы (400 сұрақ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.28s ease-in-out;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 glass-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md shadow-indigo-500/20">
+          A2
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-lg leading-tight tracking-tight">English A2 Тест</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">МедК261уск • 2026–2027 • 400 сұрақ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Дыбыс әсерлері"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300">
+          <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <svg id="soundOffIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" title="Күндізгі / Түнгі режим"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300">
+          <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Home Button when inside quiz/study -->
+        <button id="navHomeBtn" onclick="goHome()" class="hidden px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Басты бет</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
+    <div id="toastContent" class="px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl flex items-center gap-2"></div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <section id="dashboardView" class="space-y-8 animate-pop">
+      <!-- Hero Banner & Global Stats -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/15">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide backdrop-blur-sm">
+              📚 МедК261уск • 2026–2027 • 1 семестр
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+              English A2 — Интерактивті Тест Платформасы
+            </h2>
+            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              400 сұрақтан тұратын толық емтихан базасы 50 сұрақтан 8 бөлімге бөлінген. Оқу режимінде лезде жауапты тексеріңіз немесе Емтихан режимінде өз біліміңізді сынаңыз!
+            </p>
+          </div>
+
+          <!-- Global Stats Card -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 shrink-0">
+            <div class="text-center">
+              <div id="statSolved" class="font-display text-2xl sm:text-3xl font-extrabold">0/400</div>
+              <div class="text-xs text-indigo-100 mt-0.5">Шешілген</div>
+            </div>
+            <div class="text-center border-x border-white/15 px-3">
+              <div id="statAccuracy" class="font-display text-2xl sm:text-3xl font-extrabold">0%</div>
+              <div class="text-xs text-indigo-100 mt-0.5">Дәлдік</div>
+            </div>
+            <div class="text-center">
+              <div id="statMistakes" class="font-display text-2xl sm:text-3xl font-extrabold">0</div>
+              <div class="text-xs text-indigo-100 mt-0.5">Қателер</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Default Quiz Mode Selector Bar -->
+        <div class="relative z-10 mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-200 mr-1">Тест режимі:</span>
+            <button id="modeLearnBtn" onclick="setGlobalMode('learn')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-sm transition">
+              ⚡ Оқу режимі (Лезде тексеру)
+            </button>
+            <button id="modeExamBtn" onclick="setGlobalMode('exam')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition">
+              ⏱️ Емтихан режимі (Таймермен)
+            </button>
+          </div>
+          <button onclick="resetAllProgress()" class="text-xs text-indigo-200 hover:text-white underline underline-offset-4 transition">
+            Прогресті тазалау
+          </button>
+        </div>
+      </div>
+
+      <!-- Special Training Modes -->
+      <div>
+        <h3 class="font-display text-lg font-bold mb-3.5 flex items-center gap-2">
+          <span>🚀 Арнайы дайындық режимдері</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Random 50 -->
+          <button onclick="startSpecialQuiz('random50')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+              🎲
+            </div>
+            <h4 class="font-bold text-base">Кездейсоқ 50 сұрақ</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">400 сұрақтың ішінен кездейсоқ таңдалған 50 сұрақтық микс тест.</p>
+          </button>
+
+          <!-- Mistakes Review -->
+          <button onclick="startSpecialQuiz('mistakes')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 dark:hover:border-rose-500 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                🎯
+              </div>
+              <span id="mistakeBadgeCount" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400">0 сұрақ</span>
+            </div>
+            <h4 class="font-bold text-base">Қатемен жұмыс</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Бұрын қате жауап берген сұрақтарыңызды қайта тапсырып бекітіңіз.</p>
+          </button>
+
+          <!-- Bookmarked Questions -->
+          <button onclick="startSpecialQuiz('bookmarks')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-500 dark:hover:border-violet-500 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                🔖
+              </div>
+              <span id="bookmarkBadgeCount" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400">0 сақталған</span>
+            </div>
+            <h4 class="font-bold text-base">Таңдаулы сұрақтар</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Өзіңіз белгілеп сақтаған қиын сұрақтар жинағы.</p>
+          </button>
+
+          <!-- All 400 Study / Search Bank -->
+          <button onclick="openStudyBank()" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+              📖
+            </div>
+            <h4 class="font-bold text-base">Барлық 400 сұрақ (База)</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Барлық 400 сұрақты іздеу, дұрыс жауабын көру және жаттау режимі.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- 8 Sections Grid (50 Questions Each) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-lg font-bold flex items-center gap-2">
+            <span>📂 Бөлімдер бойынша тесттер (50 сұрақтан × 8 бөлім)</span>
+          </h3>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Барлығы: 400 сұрақ</span>
+        </div>
+        <div id="sectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Dynamically populated 8 cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ ENGINE VIEW ==================== -->
+    <section id="quizView" class="hidden space-y-5 animate-pop">
+      <!-- Quiz Header Bar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="confirmExitQuiz()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition" title="Шығу">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 id="quizTitle" class="font-display font-bold text-base sm:text-lg">Бөлім 1 (1–50)</h2>
+              <span id="quizModeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">Оқу режимі</span>
+            </div>
+            <p id="quizProgressText" class="text-xs text-slate-500 dark:text-slate-400">Сұрақ 1 / 50</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Streak Counter -->
+          <div id="streakPill" class="hidden px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold items-center gap-1">
+            <span>🔥</span>
+            <span id="streakCount">0</span> қатар!
+          </div>
+
+          <!-- Timer -->
+          <div id="timerPill" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono font-semibold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="timerDisplay">00:00</span>
+          </div>
+
+          <!-- Finish Quiz Button -->
+          <button onclick="finishQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            Аяқтау
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-300" style="width: 2%"></div>
+      </div>
+
+      <!-- Main Question & Navigator Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Question Card (8 cols) -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span id="questionOriginalId" class="inline-block text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 px-2.5 py-1 rounded-lg">
+                Базадағы №1 сұрақ
+              </span>
+              <h3 id="questionText" class="text-lg sm:text-xl font-bold leading-snug pt-2 text-slate-900 dark:text-white">
+                Loading question...
+              </h3>
+            </div>
+            <!-- Bookmark Button -->
+            <button id="bookmarkBtn" onclick="toggleCurrentBookmark()" title="Сұрақты сақтау"
+              class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0 text-slate-400">
+              <svg id="bookmarkIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Options List -->
+          <div id="optionsContainer" class="space-y-3">
+            <!-- Dynamically generated 5 options -->
+          </div>
+
+          <!-- Instant Feedback Banner (Learn Mode) -->
+          <div id="feedbackBanner" class="hidden rounded-2xl p-4 text-sm font-medium flex items-center justify-between gap-3">
+            <div id="feedbackMessage" class="flex items-center gap-2.5"></div>
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition flex items-center gap-1.5 disabled:opacity-40">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              <span>Алдыңғы</span>
+            </button>
+
+            <span class="text-xs text-slate-400 hidden sm:inline">Пернетақта: 1–5 жауап, Enter / → келесі</span>
+
+            <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <span id="nextBtnText">Келесі</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Grid Drawer (4 cols) -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-display font-bold text-sm">Сұрақтар картасы</h4>
+            <span id="answeredCounter" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 / 50 жауап</span>
+          </div>
+          <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Dynamically populated buttons -->
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Дұрыс</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Қате</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-indigo-500 inline-block"></span> Белгіленген</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS & ANALYTICS VIEW ==================== -->
+    <section id="resultsView" class="hidden space-y-6 animate-pop">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm text-center max-w-3xl mx-auto space-y-6">
+        <div id="resultEmoji" class="w-20 h-20 mx-auto rounded-3xl bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-4xl">
+          🏆
+        </div>
+        <div class="space-y-2">
+          <h2 id="resultGradeTitle" class="font-display text-2xl sm:text-3xl font-extrabold">Тамаша нәтиже!</h2>
+          <p id="resultSubtitle" class="text-slate-500 dark:text-slate-400 text-sm sm:text-base">Бөлім 1 бойынша тест аяқталды</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+            <div id="resScore" class="font-display text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0/50</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ұпай</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+            <div id="resPercent" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Нәтиже</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+            <div id="resTime" class="font-display text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">00:00</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Уақыт</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="retryMistakesBtn" onclick="retryCurrentMistakes()" class="hidden px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition">
+            🔄 Қателерді қайта тапсыру
+          </button>
+          <button onclick="restartSameQuiz()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+            Қайта өту
+          </button>
+          <button onclick="goHome()" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition">
+            Басты бетке оралу
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="max-w-4xl mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-display font-bold text-lg">Жауаптарды талдау</h3>
+          <div class="flex items-center gap-2">
+            <button onclick="filterResults('all')" id="filterAllBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Барлығы</button>
+            <button onclick="filterResults('wrong')" id="filterWrongBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Тек қателер</button>
+            <button onclick="filterResults('correct')" id="filterCorrectBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Дұрыс жауаптар</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. STUDY BANK (ALL 400 QUESTIONS) ==================== -->
+    <section id="studyBankView" class="hidden space-y-6 animate-pop">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold">Барлық 400 сұрақ базасы</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Сұрақ мәтіні немесе жауабы бойынша іздеңіз және дұрыс нұсқасын бірден көріңіз</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="studySectionFilter" onchange="renderStudyBank()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium">
+              <option value="all">Барлық бөлімдер (1–400)</option>
+              <option value="0">Бөлім 1 (1–50)</option>
+              <option value="1">Бөлім 2 (51–100)</option>
+              <option value="2">Бөлім 3 (101–150)</option>
+              <option value="3">Бөлім 4 (151–200)</option>
+              <option value="4">Бөлім 5 (201–250)</option>
+              <option value="5">Бөлім 6 (251–300)</option>
+              <option value="6">Бөлім 7 (301–350)</option>
+              <option value="7">Бөлім 8 (351–400)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="relative">
+          <input id="studySearchInput" type="text" oninput="renderStudyBank()" placeholder="Сұрақты іздеу (мысалы: restaurant, birthday, irregular, Antonim...)"
+            class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <div id="studyListContainer" class="space-y-3">
+        <!-- Dynamically rendered questions -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirm Modal (No alert/confirm used) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-pop">
+      <h3 id="modalTitle" class="font-display text-lg font-bold">Растау</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300">Сенімдісіз бе?</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Бас тарту</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Иә, растаймын</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // FULL 400 QUESTIONS DATABASE (Exact order from PDF, index 0 = correct answer)
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      // 1 - 50
+      { q: "________ quiet, children!", o: ["Be", "You", "Are", "Do", "They"] },
+      { q: "________ turn the radio on.", o: ["Let’s", "Let", "Let us to", "Not", "Do"] },
+      { q: "________ to me.", o: ["Listen", "You are listen", "Listen you", "Listen me", "me listen"] },
+      { q: "Choose the correct variant", o: ["This is our new car.", "This is our car new", "Our new car this is", "Is our car this new", "This our car new is"] },
+      { q: "We ___________ (not have) a car.", o: ["don’t", "doesn’t", "aren’t", "isn’t", "am not"] },
+      { q: "The restaurant ___________ (close) at 10 p.m.", o: ["closes", "isn’t close", "don’t", "aren’t", "are closed"] },
+      { q: "How much … this sweater cost?", o: ["does", "is", "do", "are", "am"] },
+      { q: "What _____the children wear at your school?", o: ["do", "isn’t", "doesn’t", "does", "are"] },
+      { q: "____ ’s your favourite football player?", o: ["Who", "When", "What", "Why", "Where"] },
+      { q: "______ do you have lunch? - In my office.", o: ["Where", "When", "What", "Which", "Why"] },
+      { q: "______ do you like this shop? - It’s a nice place with a friendly stuff!", o: ["Why", "Where", "Which", "What", "Who"] },
+      { q: "______kind of music do you prefer, classical or pop?", o: ["What", "How", "Why", "When", "Where"] },
+      { q: "______ languages do you speak?", o: ["What", "How", "Why", "When", "Where"] },
+      { q: "My grandmother’s son is my _____.", o: ["father", "nephew", "brother", "cousin", "aunt"] },
+      { q: "My mother’s son is my ____.", o: ["brother", "nephew", "uncle", "father", "cousin"] },
+      { q: "My sister got married last year. Her _____ is a lawyer.", o: ["husband", "son", "boyfriend", "uncle", "men"] },
+      { q: "My father’s brother is my _____.", o: ["uncle", "cousin", "aunt", "brother", "brother-in-law"] },
+      { q: "My mother’s sister is my ____.", o: ["aunt", "uncle", "cousin", "niece", "sister"] },
+      { q: "My son and daughter are my ____.", o: ["children", "childs", "cousins", "pupils", "niece"] },
+      { q: "My grandfather and grandmother are my ____.", o: ["grandparents", "grandchildren", "grandfathers", "great-grandparents", "grannies"] },
+      { q: "My sister’s birthday is _____ 14th of December.", o: ["on", "in", "at", "over", "about"] },
+      { q: "Many (family) in London live in flats.", o: ["families", "familys", "familyes", "family’", "familys’"] },
+      { q: "There were a lot of (lady) and (gentleman) at the theatre yesterday.", o: ["ladies / gentlemen", "ladys / gentlemen", "ladies / gentleman", "lady / gentlemens", "ladis / gentlemans"] },
+      { q: "I need some (match) to light the fire.", o: ["matches", "matchs", "matcheses", "match", "matchs’"] },
+      { q: "These (story) are very interesting.", o: ["stories", "storys", "storyes", "storyeses", "storis"] },
+      { q: "The baby got two new (tooth) .", o: ["teeth", "tooths", "tooth", "toothes", "teeths"] },
+      { q: "The brown and yellow (leaf) have fallen on the ground.", o: ["leaves", "leafs", "leafes", "leaf", "leafeses"] },
+      { q: "“A baby”", o: ["babies", "babys", "babes", "babis", "babyses"] },
+      { q: "These (box) are made of wood.", o: ["boxes", "box", "boxen", "boxeses", "boxs"] },
+      { q: "There was a great choice of (piano) in the shop.", o: ["pianos", "pianoes", "pianoses", "piano", "pianos’s"] },
+      { q: "He was born on April, 1", o: ["the first of April", "the third April", "the one of April", "April one", "April, first"] },
+      { q: "He arrived in New Orleans January, 18", o: ["on the eighteenth of January", "on January eighteenth", "on January eighth", "in January eighteenth", "January, eighty"] },
+      { q: "I’m sorry but I don’t ___________ the question.", o: ["understand", "know", "realize", "ask", "think"] },
+      { q: "If you are not sure, __________ a question.", o: ["ask", "make", "do", "realize", "forget"] },
+      { q: "I’m sorry, but I don’t _________ the answer", o: ["know", "realize", "understand", "ask", "think"] },
+      { q: "Find the odd word: (Argentina, Japanese, Hungarian, Turkish, Polish)", o: ["Argentina", "Japanese", "Hungarian", "Turkish", "Polish"] },
+      { q: "Find the odd word: (dirty, cloudy, rainy, cold, sunny)", o: ["dirty", "cloudy", "rainy", "cold", "sunny"] },
+      { q: "Find the odd word: (near, ugly, beautiful, attractive, good-looking)", o: ["near", "ugly", "beautiful", "attractive", "good-looking"] },
+      { q: "The answer is ________.", o: ["wrong", "strong", "expensive", "cheap", "weak"] },
+      { q: "She has coins in her _______.", o: ["purse", "money", "hat", "stamp", "box"] },
+      { q: "Where do you work?", o: ["In an office", "In the morning", "I like it", "39 years old", "I work as a waiter."] },
+      { q: "Why do you play tennis?", o: ["Because I like it", "In the morning", "With my friend", "I play basketball", "After university"] },
+      { q: "I work in a theatre. I’m _______.", o: ["an actor", "a teacher", "a flight attendant", "model", "musician"] },
+      { q: "Please, ______ me coffee!", o: ["make", "drink", "draw", "have", "call"] },
+      { q: "I often go shopping _______ the weekend.", o: ["at", "in", "on", "to", "this"] },
+      { q: "Saule goes ___________ university by bus.", o: ["to", "in", "on", "at", "this"] },
+      { q: "He had breakfast and got ______.", o: ["dressed", "shower", "clothes", "bath", "wash"] },
+      { q: "Let’s _______ for coffee on Friday", o: ["meet", "see", "speak", "talk", "have"] },
+      { q: "She looked________ her keys but she couldn’t find them.", o: ["for", "in", "at", "to", "after"] },
+      { q: "Does this car have _______ conditioning?", o: ["air", "cold", "oil", "gas", "water"] },
+
+      // 51 - 100
+      { q: "Would you like any _______ in your tea?", o: ["sugar", "oil", "jam", "pepper", "salt"] },
+      { q: "The dogs next door _______ all the time. I hate it.", o: ["bark", "cry", "shout", "scream", "quarrel"] },
+      { q: "I booked the tickets _______ night.", o: ["last", "past", "ago", "few", "in"] },
+      { q: "My grandfather was a _______.", o: ["painter", "painting", "flight attendance", "sail", "electricity"] },
+      { q: "I ______ a nice shirt on.", o: ["have", "go", "get", "take", "give"] },
+      { q: "________ dressed in the morning.", o: ["get", "go", "have", "take", "give"] },
+      { q: "________ shopping.", o: ["go", "get", "have", "take", "give"] },
+      { q: "________ a train to Almaty.", o: ["get", "go", "have", "be", "give"] },
+      { q: "________ for a walk in the morning.", o: ["go", "get", "have", "be", "give"] },
+      { q: "________ a good time on holiday.", o: ["have", "get", "be", "go", "take"] },
+      { q: "________ up early during the week.", o: ["get", "have", "take", "give", "go"] },
+      { q: "Find the odd word (apples, tomatoes, potatoes, onions, cucumbers)", o: ["apples", "tomatoes", "potatoes", "onions", "cucmbers"] },
+      { q: "Find the odd word. (eggs, chocolate, biscuits, cake, sweets)", o: ["eggs", "chocolate", "biscuits", "cake", "sweets"] },
+      { q: "Find the odd word (there, opposite, under, behind, in front of)", o: ["there", "opposite", "under", "behind", "in front of"] },
+      { q: "Find the odd word (fireplace, square, bridge, road, street)", o: ["fireplace", "square", "bridge", "road", "street"] },
+      { q: "Find the odd word (lamp, wall, stairs, floor, window)", o: ["lamp", "wall", "stairs", "floor", "window"] },
+      { q: "Find the odd word. (vegetable, bank, supermarket, shopping centre, mosque)", o: ["vegetable", "bank", "supermarket", "shopping centre", "mosque"] },
+      { q: "Find the odd word. (carrots, bananas, strawberries, grapes, melons)", o: ["carrots", "bananas", "strawberries", "grapes", "melons"] },
+      { q: "Find the odd word. (window, cupboard, mirror, fridge, washing machine)", o: ["window", "cupboard", "mirror", "fridge", "washing machine"] },
+      { q: "Find the odd word. (jam, jar, carton, packet, can)", o: ["jam", "jar", "carton", "packet", "can"] },
+      { q: "Find the odd word. (kitchen, cooker, bed, armchair, sofa)", o: ["kitchen", "cooker", "bed", "armchair", "sofa"] },
+      { q: "a_____ of tuna.", o: ["tin", "packet", "carton", "bottle", "jar"] },
+      { q: "a _____ of cola.", o: ["can", "packet", "box", "jar", "bowl"] },
+      { q: "a _____ of chocolates.", o: ["box", "jar", "bottle", "can", "tin"] },
+      { q: "a _____ of jam.", o: ["jar", "box", "carton", "packet", "tin"] },
+      { q: "a _____ of crisps.", o: ["packet", "box", "carton", "bottle", "jar"] },
+      { q: "a _____ of milk.", o: ["bottle", "can", "tin", "box", "carton"] },
+      { q: "Vegetarians don’t eat _____.", o: ["meat", "bread", "salad", "vegetables", "crisps"] },
+      { q: "Tuna is a kind of _____.", o: ["fish", "fruit", "vegetable", "salad", "meat"] },
+      { q: "A cake is a kind of _____.", o: ["dessert", "vegetable", "fruit", "pie", "sugar"] },
+      { q: "They eat a lot of _____ in Japan and China.", o: ["rice", "pasta", "cheese", "meat", "fruit"] },
+      { q: "Macaroni and spaghetti are kinds of _____.", o: ["pasta", "rice", "salad", "flour", "cereal"] },
+      { q: "In the Mediterranean they use a lot of olive _____.", o: ["oil", "butter", "fish", "salad", "seed"] },
+      { q: "People often put _____ in salads.", o: ["lettuce", "ketchup", "cereal", "sugar", "jam"] },
+      { q: "I usually have _____ in the morning.", o: ["breakfast", "dinner", "supper", "eating", "snack"] },
+      { q: "Crisps are a kind of _____.", o: ["snack", "oil", "vegetable", "dessert", "sweets"] },
+      { q: "People often put _____ in their coffee.", o: ["sugar", "oil", "salad", "jam", "chocolate"] },
+      { q: "Peas and carrots are my favorite _____.", o: ["vegetables", "meals", "eating", "fruit", "dessert"] },
+      { q: "You can buy medicine at a_______.", o: ["chemist’s", "station", "bank", "temple", "square"] },
+      { q: "You can cross the river with its help.", o: ["bridge", "square", "village", "lake", "church"] },
+      { q: "You can get a train at the ____ .", o: ["railway station", "town hall", "square", "bridge", "mosque"] },
+      { q: "You can see famous paintings in an _______.", o: ["art gallery", "chemist’s", "church", "temple", "town hall"] },
+      { q: "______ a friend.", o: ["meet", "look", "come", "buy", "get"] },
+      { q: "______ a house.", o: ["buy", "take", "right", "agree", "think"] },
+      { q: "______ famous.", o: ["become", "meet", "do", "stand", "stop"] },
+      { q: "______ a surprise.", o: ["get", "tell", "stop", "stay", "send"] },
+      { q: "______ a good time.", o: ["have", "do", "take", "show", "stay"] },
+      { q: "______ somebody round your city.", o: ["show", "give", "earn", "have", "make"] },
+      { q: "______ for a week.", o: ["stay", "have", "look", "be", "become"] },
+      { q: "______ in a hotel.", o: ["stay", "find", "use", "win", "go"] },
+
+      // 101 - 150
+      { q: "______ the sights", o: ["see", "have", "go", "make", "get"] },
+      { q: "______ a new job.", o: ["get", "be", "think", "go", "work"] },
+      { q: "You sleep in _____.", o: ["the bedroom", "the bathroom", "the garage", "the kitchen", "the living room"] },
+      { q: "You have a shower in _____.", o: ["the bathroom", "the living room", "the bedroom", "the kitchen", "the garage"] },
+      { q: "You leave your car in_____.", o: ["the garage", "the bathroom", "the living room", "the bedroom", "the kitchen"] },
+      { q: "You cook in _____.", o: ["the kitchen", "the garage", "the bathroom", "the living room", "the bedroom"] },
+      { q: "You have dinner in_____.", o: ["the dining room", "the garage", "the bathroom", "the living room", "the bedroom"] },
+      { q: "Put the books on this ____ .", o: ["shelf", "garage", "cupboard", "garden", "fridge"] },
+      { q: "There is a _____ on the floor.", o: ["carpet", "garden", "ceiling", "chandelier", "door"] },
+      { q: "A person can sit in an _____.", o: ["armchair", "sofa", "table", "table", "drawer"] },
+      { q: "You cook on the ____ .", o: ["cooker", "fridge", "fireplace", "sofa", "table"] },
+      { q: "You put food and drinks in the _________.", o: ["fridge.", "cooker", "fireplace", "sofa", "table"] },
+      { q: "The lamp is _____ the table.", o: ["on", "in", "next", "close", "into"] },
+      { q: "There’s a small table _____ to the bed.", o: ["next", "on", "in", "near", "into"] },
+      { q: "There’s a plant _____ of the window.", o: ["in front", "behind", "on", "opposite", "between"] },
+      { q: "He got _____ of the car.", o: ["out", "next", "on", "front", "into"] },
+      { q: "She drove _____ the garage.", o: ["into", "next", "on", "in", "close"] },
+      { q: "My printer is _____ my table.", o: ["on", "next", "up", "in", "close"] },
+      { q: "You can find more information on the company’s_________.", o: ["website", "online", "search engine", "offline", "bank"] },
+      { q: "I don’t _____ a new phone. This one’s perfectly good.", o: ["need", "hope", "learn", "promise", "think"] },
+      { q: "We’re _____ to have a surprise party for Laura.", o: ["planning", "want", "needing", "have", "having"] },
+      { q: "My young son _____ to read at the moment.", o: ["is learning", "is becoming", "is spending", "is having", "hoping"] },
+      { q: "I often _____ news websites.", o: ["visit", "go", "meet", "connect", "upload"] },
+      { q: "We didn’t go out _____.", o: ["last night", "night last", "tomorrow night", "in night", "on night"] },
+      { q: "I started a new job _____ yesterday.", o: ["the day before", "a day before", "day before", "before", "last"] },
+      { q: "______ a drink.", o: ["have", "leave", "go", "come", "see"] },
+      { q: "______ shopping.", o: ["go", "have", "leave", "come", "see"] },
+      { q: "______ by bus.", o: ["go", "have", "leave", "get", "see"] },
+      { q: "______ dressed.", o: ["get", "go", "have", "leave", "see"] },
+      { q: "______ breakfast.", o: ["have", "get", "go", "leave", "see"] },
+      { q: "I _______my English class last week.", o: ["missed", "got", "went", "saw", "passed"] },
+      { q: "Put those glasses_______ the shelf.", o: ["on", "over", "at", "in", "up"] },
+      { q: "Don’t run _______ the stairs!", o: ["down", "in", "over", "between", "among"] },
+      { q: "A young woman came _______ the room.", o: ["out of", "in front of", "behind", "under", "on"] },
+      { q: "There’s a plant ________ the sofa.", o: ["next to", "in", "between", "to", "at"] },
+      { q: "We are _________ Kokshetau.", o: ["from", "to", "of", "on", "in"] },
+      { q: "He put the books ______ his bag.", o: ["into", "to", "of", "over", "out of"] },
+      { q: "Find the odd word. (wall, bed, lamp, cupboard, sofa)", o: ["wall", "bed", "lamp", "cupboard", "sofa"] },
+      { q: "‘Would you ______ to have dinner with me?’", o: ["like", "plan", "hope", "take", "ask"] },
+      { q: "I _______(go) a restaurant last night.", o: ["went", "am gone", "have gone", "go", "goes"] },
+      { q: "What _______ you ________ (see) at the cinema yesterday?", o: ["did; see", "are; going to see", "will; seeing", "do; see", "have; seen"] },
+      { q: "She ________ (not finish) all her work yesterday.", o: ["didn’t fihish", "didn’t finished", "do not finished", "is going to finish", "have finished"] },
+      { q: "She______ (walk) to work yesterday.", o: ["walked", "did walk", "dont’t walk", "has walked", "was walked"] },
+      { q: "A: What are your plans for the holiday? B: I _______ (fly) to Malta with my mother.", o: ["am going to fly", "flew", "will flew", "going to fly", "have flown"] },
+      { q: "________ the children _______ (sleep) well last night?", o: ["Did; sleep", "Did; slept", "Were; sleep", "Have; slept", "Do; slept"] },
+      { q: "Kate _______ (wear) her new dress to Dave’s party last Friday.", o: ["wore", "worn", "has worn", "was wore", "was worn"] },
+      { q: "Where ________ your brother ________ (work) at the moment?", o: ["is; working", "was; working", "is; going to work", "will; work", "has; worked"] },
+      { q: "She _______ (not buy) a new car next month.", o: ["isn’t going to buy", "will buy not", "not going buy", "has bought", "bought"] },
+      { q: "I _______ (speak) a lot of English in England last summer.", o: ["spoke", "was speaking", "did spoke", "spoken", "have spoken"] },
+      { q: "I didn’t ________ English at school.", o: ["study", "studied", "had", "missed", "liked"] },
+
+      // 151 - 200
+      { q: "_________ you like playing the piano?", o: ["Do", "Will", "Have", "Are", "is"] },
+      { q: "________ there any apples?", o: ["Are", "Was", "have", "Did", "Do"] },
+      { q: "We love going to _____________.", o: ["concerts", "the concerts", "a concerts", "consert", "an concerts"] },
+      { q: "Do you eat ______ fruit?", o: ["much", "many", "a", "an", "few"] },
+      { q: "How ________eggs are there in the fridge?", o: ["many", "much", "few", "some", "often"] },
+      { q: "It’s ________ longest day of the year today.", o: ["the", "more", "a", "an", "not"] },
+      { q: "There are _______ sandwiches on the table. Help yourself.", o: ["some", "any", "much", "a little", "the"] },
+      { q: "How _______ does that magazine cost?", o: ["much", "many", "long", "often", "money"] },
+      { q: "When we arrived home there wasn’t _______ food in the fridge.", o: ["any", "some", "a", "anything", "Did"] },
+      { q: "_______ you like to go on a safari holiday?", o: ["Would", "Does", "Will", "Are", "Can"] },
+      { q: "Did you watch the program about Brazil _______ night?", o: ["last", "in", "every", "past", "next"] },
+      { q: "_______ were forty people at the party.", o: ["There", "They", "We", "It", "You"] },
+      { q: "He’s going to visit his family in Rome _______ week.", o: ["next", "last", "before", "in the", "on the"] },
+      { q: "_______ people live in your house?", o: ["How many", "How much", "How long", "How often", "What do"] },
+      { q: "Did you see the accident _______ morning?", o: ["in the", "at the", "in", "at", "last"] },
+      { q: "They’ve bought _______ little house in the south of Spain.", o: ["a", "the", "an", "any", "not"] },
+      { q: "I don’t want _____ juice, thanks.", o: ["any", "a", "the", "some", "mine"] },
+      { q: "Is there _____ milk in the fridge?", o: ["any", "the", "a", "an", "few"] },
+      { q: "There are _____ chairs in the kitchen.", o: ["some", "any", "a", "the", "have"] },
+      { q: "_____ water do you drink?", o: ["How much", "How many do", "How many", "What does", "How much do"] },
+      { q: "We need _____ butter.", o: ["some", "a", "few", "a few", "many"] },
+      { q: "My parents _______(live) in Italy. Now they live in the USA.", o: ["lived", "use to live", "were living", "live", "has lived"] },
+      { q: "When _________ the film __________ (finish)?", o: ["did; finish", "was; finish", "is; finish", "have; finished", "does; finished"] },
+      { q: "They ____________ (not like) the food in the café.", o: ["didn’t like", "aren’t like", "weren’t like", "not liked", "haven’t like"] },
+      { q: "I ____________ (study) yesterday morning.", o: ["studied", "have studied", "did studied", "study", "was studied"] },
+      { q: "The man __________ (stop) his car near my house.", o: ["stopped", "is stopping", "have stop", "will be stop", "did stopped"] },
+      { q: "What time __________ he __________ ?", o: ["did; arrive", "didn’t; arrive", "was; arrive", "did; came", "has;came"] },
+      { q: "__________ you __________ the match?", o: ["Did; see", "Did; watched", "Have; saw", "Are; going", "Did; go"] },
+      { q: "A:Did you go there by bus? B: No, we ____________ . We took a taxi.", o: ["didn’t", "did", "haven’t", "weren’t", "aren’t"] },
+      { q: "A: What did you wear? B: I __________ my new skirt.", o: ["wore", "have worn", "weared", "was wear", "am going to wear"] },
+      { q: "I never eat _____ meat because I’m a vegetarian.", o: ["-", "this", "the", "a", "some"] },
+      { q: "Is Mike _____ teacher?", o: ["a", "-", "the", "an", "really"] },
+      { q: "There was _____ amazing beach in front of our hotel.", o: ["an", "-", "a", "really", "the"] },
+      { q: "Russell was _____ best dancer in the competition.", o: ["the", "a", "an", "-", "one of"] },
+      { q: "Dina doesn’t have _____ job.", o: ["a", "the", "-", "an", "some"] },
+      { q: "‘Hello, I’m Dan.’ ‘Nice __________ you.’", o: ["to meet", "to see", "seeing", "meeting", "to have"] },
+      { q: "It’s raining. Please drive ______ carefully", o: ["very", "quietly", "quite", "real", "incredibly"] },
+      { q: "That’s a __________ skirt. Is it new?", o: ["beautiful", "interest", "beauty", "real interesting", "quiet beautiful"] },
+      { q: "It’s very cloudy. I think it ________soon.", o: ["is going to rain", "will be rain", "has rained", "rained", "is raining"] },
+      { q: "‘Did they enjoy the party?’ ‘Yes, they _____.’", o: ["did", "didn’t", "have", "are", "do"] },
+      { q: "-No, we got a bus!", o: ["Did you get a taxi?", "Do you go by bus?", "How did you get there?", "Did you get a bus?", "Do you like to go by taxi?"] },
+      { q: "It _____ Saturday yesterday. Today is Sunday.", o: ["was", "has been", "have been", "is", "will be"] },
+      { q: "I _____ a great film at the cinema last night.", o: ["watched", "have watched", "have seen", "did saw", "did watched"] },
+      { q: "_____ the football match yesterday?", o: ["Did you see", "Have you seen", "Were you seen", "Did you saw", "Have you saw"] },
+      { q: "Sally _____ a book on the train.", o: ["read", "readed", "have read", "are read", "was read"] },
+      { q: "Where _____ Jimmy this morning?", o: ["was", "were", "is", "has been", "go"] },
+      { q: "I _____ my iPod last week.", o: ["lost", "have lose", "lose", "am losing", "losed"] },
+      { q: "What time _____ Mr Carter leave?", o: ["did", "do", "is", "have", "has"] },
+      { q: "Where were you at about 9:30 yesterday evening?", o: ["I was at the cinema", "I wasn’t very good", "With my friend", "I didn’t know", "I didn’t remember"] },
+      { q: "What film did you see?", o: ["I can’t remember. It wasn’t very good.", "I didn’t finish", "Yes the film was very interesting.", "I saw it at the cinema", "No, I didn’t like the film"] },
+
+      // 201 - 250
+      { q: "What time did you get home yesterday?", o: ["At about midnight", "by bus", "No, we walked", "It was great!", "In the summer"] },
+      { q: "-I went there with my sister", o: ["Who did you go with?", "Where do you go?", "What did you do there?", "Did you go there with your sister?", "Where did you go?"] },
+      { q: "-No, we got a bus! (2)", o: ["Did you get a taxi?", "Do you go by bus?", "How did you get there?", "Did you get a bus?", "Do you like to go by taxi?"] },
+      { q: "-I’m very tired!", o: ["Have a sleep!", "Read a book.", "Nice to meet you!", "Thanks!", "Don’t worry!"] },
+      { q: "The policeman ______________ the money in an old bag.", o: ["found", "remembered", "broke", "bought", "met"] },
+      { q: "Last night we _________ a noise downstairs", o: ["heard", "did heard", "have heard", "heared", "did hearded"] },
+      { q: "- Excuse me, please. Where’s the central market? - ____, I don’t live here", o: ["Sorry", "Right", "Do you know", "Sure", "But"] },
+      { q: "My sister _____ a book for my last birthday.", o: ["gave", "have given", "had given", "given", "gives"] },
+      { q: "They ______ a lot of money yesterday.", o: ["spent", "spend", "have spended", "have spented", "did spent"] },
+      { q: "A:When did your brother buy his motorbike? B:Last week. My parents _____(pay) for it.", o: ["paid", "has paid", "did pay", "have pay", "had paid"] },
+      { q: "I _______ (not like) swimming in the sea.", o: ["don’t like", "is like", "- -", "does likes", "am liking"] },
+      { q: "I can speak Japanese, but I ______ write it very well.", o: ["cannot", "can", "must", "do", "not"] },
+      { q: "_________ you help me, please? I don’t understand this question.", o: ["can", "cannot", "must", "do", "not"] },
+      { q: "I don’t like _______ to bed late on weekdays.", o: ["going", "go", "to goes", "to going", "went"] },
+      { q: "I go to a drawing class _______ Wednesdays.", o: ["on", "at", "in", "after", "for"] },
+      { q: "My grandparents always come to our house _______ Christmas.", o: ["at", "on", "in", "after", "for"] },
+      { q: "Our English lesson starts _______ nine o’clock.", o: ["at", "on", "in", "after", "for"] },
+      { q: "What sports do you do _______ winter?", o: ["in", "at", "on", "after", "for"] },
+      { q: "John likes Anna, but she doesn’t like _______.", o: ["him", "her", "it", "he", "she"] },
+      { q: "- Where’s Emily? -She’s _______ a shower.", o: ["in", "at", "on", "after", "for"] },
+      { q: "Ken is ________ brother.", o: ["Sophie’s", "Sophies’", "Sophie", "Sophies", "Sophies’s"] },
+      { q: "________ drive a car?", o: ["Can she", "Does she can", "She can", "Do she can", "Is can she"] },
+      { q: "How often _______ you _______ (visit) your cousins?", o: ["do/visit", "is/visit", "-/visit", "is/visiting", "-/visiting"] },
+      { q: "Anna likes Ben very much, but she doesn’t see ________ often.", o: ["him", "her", "it", "he", "she"] },
+      { q: "Our French lesson starts _______ nine o’clock.", o: ["at", "on", "in", "after", "for"] },
+      { q: "Ken is ________ brother. (2)", o: ["Sophie’s", "Sophies’", "Sophie", "Sophies", "Sophies’s"] },
+      { q: "I can speak Russian, but I ______ write it very well.", o: ["cannot", "can", "must", "do", "not"] },
+      { q: "That’s Mike’s wife, Jane. Do you know _______?", o: ["her", "his", "it", "he", "she"] },
+      { q: "What sports do you do _______ summer?", o: ["in", "at", "on", "after", "for"] },
+      { q: "_________ you help them, please? They don’t understand this question.", o: ["can", "cannot", "must", "do", "not"] },
+      { q: "- My brother’s daughters are my …", o: ["nieces", "uncles", "cousins", "aunts", "nephews"] },
+      { q: "A ________ headphones are these? B I think they’re Max’s.", o: ["Whose", "Who", "Which", "What", "Where"] },
+      { q: "My cousins always come to our house _______ Nauryz.", o: ["at", "on", "in", "after", "for"] },
+      { q: "He’s our new English teacher. ________ name is David.", o: ["his", "her", "it", "he", "she"] },
+      { q: "We go out to a restaurant _______ Sundays.", o: ["on", "at", "in", "after", "for"] },
+      { q: "Find the antonym: beautiful", o: ["ugly", "dear", "handsome", "nice", "angry"] },
+      { q: "Find the antonym: difficult", o: ["easy", "dear", "handsome", "lazy", "angry"] },
+      { q: "Find the antonym: safe", o: ["dangerous", "dear", "handsome", "nice", "angry"] },
+      { q: "Find the antonym: turn on", o: ["turn off", "switch", "turn down", "stand up", "sit down"] },
+      { q: "Find the antonym: start", o: ["stop", "begin", "run", "stand up", "sit down"] },
+      { q: "Find the antonym: dirty", o: ["clean", "dear", "free", "beautiful", "angry"] },
+      { q: "Find the antonym: get up", o: ["go to bed", "wake up", "run", "stand up", "sit down"] },
+      { q: "Find the antonym: strong", o: ["weak", "terrible", "ugly", "ill", "angry"] },
+      { q: "Find the antonym: cheap", o: ["expensive", "dear", "free", "beautiful", "angry"] },
+      { q: "My brother likes ________ to heavy metal.", o: ["listening", "hearing", "having", "making", "buying"] },
+      { q: "Fiona ________ a lot of exercise. She cycles to work every day.", o: ["does", "creates", "makes", "has", "trains"] },
+      { q: "My mum works in a hospital. She’s a ________.", o: ["nurse", "housewife", "journalist", "lawyer", "manager"] },
+      { q: "We often _________ shopping on Saturdays.", o: ["go", "do", "get", "make", "buy"] },
+      { q: "Find the antonym: always", o: ["never", "usually", "seldom", "every day", "sometimes"] },
+      { q: "Present Simple or Present Continuous? Usually she (paint) pictures in the living-room.", o: ["Paints", "Is painting", "Is paints", "Were paints", "Do paints"] },
+
+      // 251 - 300
+      { q: "Are they Greek? Can you ask ______?", o: ["them", "their", "her", "your", "me"] },
+      { q: "I _______ working at the moment.", o: ["am not", "is", "are not", "don’t", "didn’t"] },
+      { q: "Sarah ________ at school today.", o: ["isn’t", "doesn’t is", "don’t", "didn’t", "aren’t"] },
+      { q: "_____ old are you?", o: ["How", "How many", "What", "When", "Why"] },
+      { q: "______ brothers and sisters do you have?", o: ["How many", "Which", "Who", "Why", "How"] },
+      { q: "_____ of music do you like?", o: ["What kind", "What", "Which", "Why", "Who"] },
+      { q: "____ ’s your favourite football player? (2)", o: ["Who", "When", "What", "Why", "Where"] },
+      { q: "______ do you have lunch? - In my office. (2)", o: ["Where", "When", "What", "Which", "Why"] },
+      { q: "______ do you like this shop? - It’s a nice place with a friendly stuff! (2)", o: ["Why", "Where", "Which", "What", "Who"] },
+      { q: "______kind of music do you prefer, classical or pop? (2)", o: ["What", "How", "Why", "When", "Where"] },
+      { q: "______ languages do you speak? (2)", o: ["What", "How", "Why", "When", "Where"] },
+      { q: "My grandmother’s son is my _____. (2)", o: ["father", "nephew", "brother", "cousin", "aunt"] },
+      { q: "My mother’s son is my ____. (2)", o: ["brother", "nephew", "uncle", "father", "cousin"] },
+      { q: "My sister got married last year. Her _____ is a lawyer. (2)", o: ["husband", "son", "boyfriend", "uncle", "men"] },
+      { q: "My mother’s father is my _____.", o: ["grandfather", "cousin", "uncle", "aunt", "grandmother"] },
+      { q: "My father’s brother is my _____. (2)", o: ["uncle", "cousin", "aunt", "brother", "brother-in-law"] },
+      { q: "My mother’s sister is my ____. (2)", o: ["aunt", "uncle", "cousin", "niece", "sister"] },
+      { q: "My son and daughter are my ____. (2)", o: ["children", "childs", "cousins", "pupils", "niece"] },
+      { q: "My grandfather and grandmother are my ____. (2)", o: ["grandparents", "grandchildren", "grandfathers", "great-grandparents", "grannies"] },
+      { q: "My sister’s birthday is _____ 14th of December. (2)", o: ["on", "in", "at", "over", "about"] },
+      { q: "Many (family) in London live in flats. (2)", o: ["families", "familys", "familyes", "family’", "familys’"] },
+      { q: "There were a lot of (lady) and (gentleman) at the theatre yesterday. (2)", o: ["ladies / gentlemen", "ladys / gentlemen", "ladies / gentleman", "lady / gentlemens", "ladis / gentlemans"] },
+      { q: "I need some (match) to light the fire. (2)", o: ["matches", "matchs", "matcheses", "match", "matchs’"] },
+      { q: "These (story) are very interesting. (2)", o: ["stories", "storys", "storyes", "storyeses", "storis"] },
+      { q: "The baby got two new (tooth) . (2)", o: ["teeth", "tooths", "tooth", "toothes", "teeths"] },
+      { q: "The brown and yellow (leaf) have fallen on the ground. (2)", o: ["leaves", "leafs", "leafes", "leaf", "leafeses"] },
+      { q: "“A baby” (2)", o: ["babies", "babys", "babes", "babis", "babyses"] },
+      { q: "These (box) are made of wood. (2)", o: ["boxes", "box", "boxen", "boxeses", "boxs"] },
+      { q: "There was a great choice of (piano) in the shop. (2)", o: ["pianos", "pianoes", "pianoses", "piano", "pianos’s"] },
+      { q: "He was born on April, 1 (2)", o: ["the first of April", "the third April", "the one of April", "April one", "April, first"] },
+      { q: "He arrived in New Orleans January, 18 (2)", o: ["on the eighteenth of January", "on January eighteenth", "on January eighth", "in January eighteenth", "January, eighty"] },
+      { q: "I’m sorry but I don’t ___________ the question. (2)", o: ["understand", "know", "realize", "ask", "think"] },
+      { q: "If you are not sure, __________ a question. (2)", o: ["ask", "make", "do", "realize", "forget"] },
+      { q: "I’m sorry, but I don’t _________ the answer. (2)", o: ["know", "realize", "understand", "ask", "think"] },
+      { q: "Find the odd word: (Argentina, Japanese, Hungarian, Turkish, Polish) (2)", o: ["Argentina", "Japanese", "Hungarian", "Turkish", "Polish"] },
+      { q: "Find the odd word: (dirty, cloudy, rainy, cold, sunny) (2)", o: ["dirty", "cloudy", "rainy", "cold", "sunny"] },
+      { q: "Find the odd word: (near, ugly, beautiful, attractive, good-looking) (2)", o: ["near", "ugly", "beautiful", "attractive", "good-looking"] },
+      { q: "The answer is ________. (2)", o: ["wrong", "strong", "expensive", "cheap", "weak"] },
+      { q: "She has coins in her _______. (2)", o: ["purse", "money", "hat", "stamp", "box"] },
+      { q: "Where do you work? (2)", o: ["In an office", "In the morning", "I like it", "39 years old", "I work as a waiter."] },
+      { q: "Why do you play tennis? (2)", o: ["Because I like it", "In the morning", "With my friend", "I play basketball", "After university"] },
+      { q: "I work in a theatre. I’m _______. (2)", o: ["an actor", "a teacher", "a flight attendant", "model", "musician"] },
+      { q: "Please, ______ me coffee! (2)", o: ["make", "drink", "draw", "have", "call"] },
+      { q: "I often go shopping _______ the weekend. (2)", o: ["at", "in", "on", "to", "this"] },
+      { q: "Saule goes ___________ university by bus. (2)", o: ["to", "in", "on", "at", "this"] },
+      { q: "He had breakfast and got ______. (2)", o: ["dressed", "shower", "clothes", "bath", "wash"] },
+      { q: "Let’s _______ for coffee on Friday. (2)", o: ["meet", "see", "speak", "talk", "have"] },
+      { q: "I often _______ emails for my friends in Germany.", o: ["send", "see", "meet", "look", "chat"] },
+      { q: "She looked________ her keys but she couldn’t find them. (2)", o: ["for", "in", "at", "to", "after"] },
+      { q: "I usually leave work at 5.00 and I _______ home at 6.00", o: ["get", "leave", "came", "went", "gone"] },
+
+      // 301 - 350
+      { q: "Does this car have _______ conditioning? (2)", o: ["air", "cold", "oil", "gas", "water"] },
+      { q: "Would you like any _______ in your tea? (2)", o: ["sugar", "oil", "jam", "pepper", "salt"] },
+      { q: "The dogs next door _______ all the time. I hate it. (2)", o: ["bark", "cry", "shout", "scream", "quarrel"] },
+      { q: "I booked the tickets _______ night. (2)", o: ["last", "past", "ago", "few", "in"] },
+      { q: "My grandfather was a _______. (2)", o: ["painter", "painting", "flight attendance", "sail", "electricity"] },
+      { q: "He saw her at the railway _______ yesterday.", o: ["station", "bus", "train", "stop", "park"] },
+      { q: "Not many people _______ photos at their wedding.", o: ["took", "sell", "brought", "bring", "lost"] },
+      { q: "It’s much colder _______ than it is downstairs.", o: ["upstairs", "outside", "inside", "room", "summer"] },
+      { q: "I spoke to Liz the day _______ yesterday.", o: ["before", "next", "close", "near", "next to"] },
+      { q: "Did you put the milk in the _______? It isn’t very cold.", o: ["fridge", "saucer", "cooker", "plate", "fork"] },
+      { q: "The new department _______ in town sells everything.", o: ["store", "shop", "mall", "centre", "organization"] },
+      { q: "She was so tired last night. She _______ for twelve hours!", o: ["slept", "went to bed", "got up", "work", "went home"] },
+      { q: "Did their old house have _______ heating?", o: ["central", "water", "air", "bath", "shower"] },
+      { q: "Bob _______ me an interesting secret last week.", o: ["told", "spoke", "discussed", "said", "asked"] },
+      { q: "Listen. Do you _______ a strange noise?", o: ["hear", "listen", "turn down", "see", "repeat"] },
+      { q: "__________ a shower after breakfast.", o: ["have", "get", "go", "be", "give"] },
+      { q: "I_________ to Sweden on holiday.", o: ["go", "get", "have", "take", "give"] },
+      { q: "________ a shower before work.", o: ["have", "get", "go", "be", "give"] },
+      { q: "I ______ a nice shirt on. (2)", o: ["have", "go", "get", "take", "give"] },
+      { q: "________ dressed in the morning. (2)", o: ["get", "go", "have", "take", "give"] },
+      { q: "________ shopping. (2)", o: ["go", "get", "have", "take", "give"] },
+      { q: "________ a train to Almaty. (2)", o: ["get", "go", "have", "be", "give"] },
+      { q: "________ for a walk in the morning. (2)", o: ["go", "get", "have", "be", "give"] },
+      { q: "________ a good time on holiday. (2)", o: ["have", "get", "be", "go", "take"] },
+      { q: "________ up early during the week. (2)", o: ["get", "have", "take", "give", "go"] },
+      { q: "Find the odd word. (apples, tomatoes, potatoes, onions, cucumbers) (2)", o: ["apples", "tomatoes", "potatoes", "onions", "cucmbers"] },
+      { q: "Find the odd word. (eggs, chocolate, biscuits, cake, sweets) (2)", o: ["eggs", "chocolate", "biscuits", "cake", "sweets"] },
+      { q: "Vegetarians don’t eat _____. (2)", o: ["meat", "bread", "salad", "vegetables", "crisps"] },
+      { q: "Tuna is a kind of _____. (2)", o: ["fish", "fruit", "vegetable", "salad", "meat"] },
+      { q: "A cake is a kind of _____. (2)", o: ["dessert", "vegetable", "fruit", "pie", "sugar"] },
+      { q: "They eat a lot of _____ in Japan and China. (2)", o: ["rice", "pasta", "cheese", "meat", "fruit"] },
+      { q: "Macaroni and spaghetti are kinds of _____. (2)", o: ["pasta", "rice", "salad", "flour", "cereal"] },
+      { q: "In the Mediterranean they use a lot of olive _____. (2)", o: ["oil", "butter", "fish", "salad", "seed"] },
+      { q: "People often put _____ in salads. (2)", o: ["lettuce", "ketchup", "cereal", "sugar", "jam"] },
+      { q: "I usually have _____ in the morning. (2)", o: ["breakfast", "dinner", "supper", "eating", "snack"] },
+      { q: "Crisps are a kind of _____. (2)", o: ["snack", "oil", "vegetable", "dessert", "sweets"] },
+      { q: "People often put _____ in their coffee. (2)", o: ["sugar", "oil", "salad", "jam", "chocolate"] },
+      { q: "Peas and carrots are my favorite _____. (2)", o: ["vegetables", "meals", "eating", "fruit", "dessert"] },
+      { q: "You can buy medicine at a_______. (2)", o: ["chemist’s", "station", "bank", "temple", "square"] },
+      { q: "You can cross the river with its help. (2)", o: ["bridge", "square", "village", "lake", "church"] },
+      { q: "You can see old things at the ____ .", o: ["museum", "post office", "station", "village", "town hall"] },
+      { q: "You can get a train at the ____ . (2)", o: ["railway station", "town hall", "square", "bridge", "mosque"] },
+      { q: "You can see famous paintings in an _______. (2)", o: ["art gallery", "chemist’s", "church", "temple", "town hall"] },
+      { q: "______ a friend. (2)", o: ["meet", "look", "come", "buy", "get"] },
+      { q: "______ a house. (2)", o: ["buy", "take", "right", "agree", "think"] },
+      { q: "______ famous. (2)", o: ["become", "meet", "do", "stand", "stop"] },
+      { q: "______ a surprise. (2)", o: ["get", "tell", "stop", "stay", "send"] },
+      { q: "______ a good time. (2)", o: ["have", "do", "take", "show", "stay"] },
+      { q: "______ somebody round your city. (2)", o: ["show", "give", "earn", "have", "make"] },
+      { q: "______ for a week. (2)", o: ["stay", "have", "look", "be", "become"] },
+
+      // 351 - 400
+      { q: "______ in a hotel. (2)", o: ["stay", "find", "use", "win", "go"] },
+      { q: "______ the sights. (2)", o: ["see", "have", "go", "make", "get"] },
+      { q: "______ a new job. (2)", o: ["get", "be", "think", "go", "work"] },
+      { q: "You sleep in _____. (2)", o: ["the bedroom", "the bathroom", "the garage", "the kitchen", "the living room"] },
+      { q: "You relax and watch TV in _____.", o: ["the living room", "the bedroom", "the bathroom", "the kitchen", "the garage"] },
+      { q: "You have a shower in _____. (2)", o: ["the bathroom", "the living room", "the bedroom", "the kitchen", "the garage"] },
+      { q: "You leave your car in_____. (2)", o: ["the garage", "the bathroom", "the living room", "the bedroom", "the kitchen"] },
+      { q: "You cook in _____. (2)", o: ["the kitchen", "the garage", "the bathroom", "the living room", "the bedroom"] },
+      { q: "You have dinner in_____. (2)", o: ["the dining room", "the garage", "the bathroom", "the living room", "the bedroom"] },
+      { q: "Put the books on this ____ . (2)", o: ["shelf", "garage", "cupboard", "garden", "fridge"] },
+      { q: "There is a _____ on the floor. (2)", o: ["carpet", "garden", "ceiling", "chandelier", "door"] },
+      { q: "A person can sit in an _____. (2)", o: ["armchair", "sofa", "table", "table", "drawer"] },
+      { q: "You cook on the ____ . (2)", o: ["cooker", "fridge", "fireplace", "sofa", "table"] },
+      { q: "You put food and drinks in the _________. (2)", o: ["fridge", "cooker", "fireplace", "sofa", "table"] },
+      { q: "The lamp is _____ the table. (2)", o: ["on", "in", "next", "close", "into"] },
+      { q: "There’s a small table _____ to the bed. (2)", o: ["next", "on", "in", "near", "into"] },
+      { q: "There’s a plant _____ of the window. (2)", o: ["in front", "behind", "on", "opposite", "between"] },
+      { q: "He got _____ of the car. (2)", o: ["out", "next", "on", "front", "into"] },
+      { q: "She drove _____ the garage. (2)", o: ["into", "next", "on", "in", "close"] },
+      { q: "My printer is _____ my table. (2)", o: ["on", "next", "up", "in", "close"] },
+      { q: "You can find more information on the company’s_________. (2)", o: ["website", "online", "search engine", "offline", "bank"] },
+      { q: "I don’t _____ a new phone. This one’s perfectly good. (2)", o: ["need", "hope", "learn", "promise", "think"] },
+      { q: "______ breakfast. (2)", o: ["have", "get", "go", "leave", "see"] },
+      { q: "I _______my English class last week. (2)", o: ["missed", "got", "went", "saw", "passed"] },
+      { q: "Don’t stand __________ the TV. I can’t see anything.", o: ["in front of", "behind", "between", "over", "below"] },
+      { q: "Put those glasses_______ the shelf. (2)", o: ["on", "over", "at", "in", "up"] },
+      { q: "Don’t run _______ the stairs! (2)", o: ["down", "in", "over", "between", "among"] },
+      { q: "A young woman came _______ the room (2)", o: ["out of", "in front of", "behind", "under", "on"] },
+      { q: "There’s a plant ________ the sofa. (2)", o: ["next to", "in", "between", "to", "at"] },
+      { q: "We are _________ Kokshetau. (2)", o: ["from", "to", "of", "on", "in"] },
+      { q: "He put the books ______ his bag (2)", o: ["into", "to", "of", "over", "out of"] },
+      { q: "Find the odd word. (wall, bed, lamp, cupboard, sofa) (2)", o: ["wall", "bed", "lamp", "cupboard", "sofa"] },
+      { q: "‘Would you ______ to have dinner with me?’ (2)", o: ["like", "plan", "hope", "take", "ask"] },
+      { q: "I _______(go) a restaurant last night. (2)", o: ["went", "am gone", "have gone", "go", "goes"] },
+      { q: "He’s going to visit his family in Rome _______ week. (2)", o: ["next", "last", "before", "in the", "on the"] },
+      { q: "_______ people live in your house? (2)", o: ["How many", "How much", "How long", "How often", "What do"] },
+      { q: "Did you see the accident _______ morning? (2)", o: ["in the", "at the", "in", "at", "last"] },
+      { q: "They’ve bought _______ little house in the south of Spain. (2)", o: ["a", "the", "an", "any", "not"] },
+      { q: "I don’t want _____ juice, thanks. (2)", o: ["any", "a", "the", "some", "mine"] },
+      { q: "Is there _____ milk in the fridge? (2)", o: ["any", "the", "a", "an", "few"] },
+      { q: "There are _____ chairs in the kitchen. (2)", o: ["some", "any", "a", "the", "have"] },
+      { q: "_____ water do you drink? (2)", o: ["How much", "How many do", "How many", "What does", "How much do"] },
+      { q: "We need _____ butter. (2)", o: ["some", "a", "few", "a few", "many"] },
+      { q: "My parents _______(live) in Italy. Now they live in the USA. (2)", o: ["lived", "use to live", "were living", "live", "has lived"] },
+      { q: "When _________ the film __________ (finish)? (2)", o: ["did; finish", "was; finish", "is; finish", "have; finished", "does; finished"] },
+      { q: "They ____________ (not like) the food in the café. (2)", o: ["didn’t like", "aren’t like", "weren’t like", "not liked", "haven’t like"] },
+      { q: "We __________ (not phone) them because it was late.", o: ["didn’t phone", "haven’t phoned", "don’t phoned", "weren’t phoned", "aren’t going to phone"] },
+      { q: "I ____________ (study) yesterday morning. (2)", o: ["studied", "have studied", "did studied", "study", "was studied"] },
+      { q: "The man __________ (stop) his car near my house. (2)", o: ["stopped", "is stopping", "have stop", "will be stop", "did stopped"] },
+      { q: "What time __________ he __________ ? (2)", o: ["did; arrive", "didn’t; arrive", "was; arrive", "did; came", "has;came"] }
+    ];
+
+    // Attach 1-based IDs to every question
+    const QUESTIONS = RAW_QUESTIONS.map((item, idx) => ({
+      id: idx + 1,
+      question: item.q,
+      options: item.o,
+      correctAnswer: item.o[0]
+    }));
+
+    // =========================================================================
+    // STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'english_a2_medk261_v1';
+    let appState = {
+      solvedIds: {},       // { [questionId]: boolean (true if ever solved correctly) }
+      mistakeIds: [],      // array of question IDs currently in mistakes list
+      bookmarkIds: [],     // array of bookmarked question IDs
+      sectionBest: {},     // { [sectionIdx]: bestScoreOutOf50 }
+      soundEnabled: true,
+      globalMode: 'learn'  // 'learn' or 'exam'
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = { ...appState, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('LocalStorage error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('LocalStorage save error:', e);
+      }
+    }
+
+    // Active Quiz Session State
+    let quizSession = {
+      title: '',
+      type: '',            // 'section', 'random50', 'mistakes', 'bookmarks', 'retry'
+      sectionIndex: null,
+      mode: 'learn',       // 'learn' or 'exam'
+      items: [],           // array of { id, question, shuffledOptions, correctAnswer, userSelected }
+      currentIndex: 0,
+      streak: 0,
+      secondsElapsed: 0,
+      timerInterval: null
+    };
+
+    // =========================================================================
+    // WEB AUDIO SOUND EFFECTS (Zero external files)
+    // =========================================================================
+    let audioCtx = null;
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12); // G5
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.2);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'finish') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      updateSoundUI();
+      showToast(appState.soundEnabled ? '🔊 Дыбыс қосылды' : '🔇 Дыбыс өшірілді');
+    }
+
+    function updateSoundUI() {
+      document.getElementById('soundOnIcon').classList.toggle('hidden', !appState.soundEnabled);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', appState.soundEnabled);
+    }
+
+    // =========================================================================
+    // THEME & UI HELPERS
+    // =========================================================================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('theme_a2', isDark ? 'dark' : 'light');
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme_a2');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const content = document.getElementById('toastContent');
+      content.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    function openModal(title, message, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function switchView(viewId) {
+      ['dashboardView', 'quizView', 'resultsView', 'studyBankView'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      document.getElementById('navHomeBtn').classList.toggle('hidden', viewId === 'dashboardView');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      stopTimer();
+      renderDashboard();
+      switchView('dashboardView');
+    }
+
+    // =========================================================================
+    // DASHBOARD RENDERING
+    // =========================================================================
+    function setGlobalMode(mode) {
+      appState.globalMode = mode;
+      saveState();
+      const learnBtn = document.getElementById('modeLearnBtn');
+      const examBtn = document.getElementById('modeExamBtn');
+      if (mode === 'learn') {
+        learnBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-sm transition';
+        examBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition';
+      } else {
+        examBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-sm transition';
+        learnBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition';
+      }
+    }
+
+    function renderDashboard() {
+      setGlobalMode(appState.globalMode);
+
+      const solvedCount = Object.keys(appState.solvedIds).length;
+      const mistakeCount = appState.mistakeIds.length;
+      const bookmarkCount = appState.bookmarkIds.length;
+      const totalAttempts = solvedCount + mistakeCount;
+      const accuracy = totalAttempts > 0 ? Math.round((solvedCount / totalAttempts) * 100) : 0;
+
+      document.getElementById('statSolved').textContent = `${solvedCount}/400`;
+      document.getElementById('statAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('statMistakes').textContent = mistakeCount;
+      document.getElementById('mistakeBadgeCount').textContent = `${mistakeCount} сұрақ`;
+      document.getElementById('bookmarkBadgeCount').textContent = `${bookmarkCount} сақталған`;
+
+      const grid = document.getElementById('sectionsGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < 8; i++) {
+        const start = i * 50 + 1;
+        const end = (i + 1) * 50;
+        const sectionQs = QUESTIONS.slice(i * 50, (i + 1) * 50);
+        const solvedInSection = sectionQs.filter(q => appState.solvedIds[q.id]).length;
+        const pct = Math.round((solvedInSection / 50) * 100);
+        const best = appState.sectionBest[i];
+
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+                Бөлім ${i + 1}
+              </span>
+              <span class="text-xs font-semibold text-slate-400">${start}–${end} сұрақ</span>
+            </div>
+            <h4 class="font-display font-bold text-base">50 сұрақтық блок #${i + 1}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              ${best !== undefined ? `Ең жоғары ұпай: <strong class="text-emerald-600 dark:text-emerald-400">${best}/50</strong>` : 'Әлі тапсырылмаған'}
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-slate-500 dark:text-slate-400">Меңгерілді</span>
+                <span class="font-bold">${solvedInSection}/50 (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <button onclick="startSectionQuiz(${i})" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition">
+              Тестті бастау →
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function resetAllProgress() {
+      openModal(
+        'Прогресті тазалау',
+        'Барлық жиналған ұпайлар, қателер тізімі және сақталған сұрақтар өшіріледі. Жалғастырасыз ба?',
+        () => {
+          appState.solvedIds = {};
+          appState.mistakeIds = [];
+          appState.bookmarkIds = [];
+          appState.sectionBest = {};
+          saveState();
+          renderDashboard();
+          showToast('Барлық прогресс тазаланды');
+        }
+      );
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE LOGIC
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuizItems(questionList) {
+      return questionList.map(q => ({
+        id: q.id,
+        question: q.question,
+        shuffledOptions: shuffleArray(q.options),
+        correctAnswer: q.correctAnswer,
+        userSelected: null
+      }));
+    }
+
+    function startSectionQuiz(sectionIdx) {
+      const start = sectionIdx * 50;
+      const subset = QUESTIONS.slice(start, start + 50);
+      launchQuiz({
+        title: `Бөлім ${sectionIdx + 1} (${start + 1}–${start + 50} сұрақтар)`,
+        type: 'section',
+        sectionIndex: sectionIdx,
+        questions: subset
+      });
+    }
+
+    function startSpecialQuiz(type) {
+      if (type === 'random50') {
+        const subset = shuffleArray(QUESTIONS).slice(0, 50);
+        launchQuiz({
+          title: 'Кездейсоқ 50 сұрақ (Микс)',
+          type: 'random50',
+          sectionIndex: null,
+          questions: subset
+        });
+      } else if (type === 'mistakes') {
+        if (appState.mistakeIds.length === 0) {
+          showToast('🎉 Қазіргі уақытта қате сұрақтар жоқ!');
+          return;
+        }
+        const subset = QUESTIONS.filter(q => appState.mistakeIds.includes(q.id));
+        launchQuiz({
+          title: `Қатемен жұмыс (${subset.length} сұрақ)`,
+          type: 'mistakes',
+          sectionIndex: null,
+          questions: subset
+        });
+      } else if (type === 'bookmarks') {
+        if (appState.bookmarkIds.length === 0) {
+          showToast('🔖 Таңдаулы сұрақтар тізімі бос. Тест кезінде белгілеңіз!');
+          return;
+        }
+        const subset = QUESTIONS.filter(q => appState.bookmarkIds.includes(q.id));
+        launchQuiz({
+          title: `Таңдаулы сұрақтар (${subset.length} сұрақ)`,
+          type: 'bookmarks',
+          sectionIndex: null,
+          questions: subset
+        });
+      }
+    }
+
+    function launchQuiz({ title, type, sectionIndex, questions }) {
+      stopTimer();
+      quizSession = {
+        title,
+        type,
+        sectionIndex,
+        mode: appState.globalMode,
+        items: prepareQuizItems(questions),
+        currentIndex: 0,
+        streak: 0,
+        secondsElapsed: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('quizTitle').textContent = title;
+      const badge = document.getElementById('quizModeBadge');
+      if (quizSession.mode === 'learn') {
+        badge.textContent = '⚡ Оқу режимі';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300';
+      } else {
+        badge.textContent = '⏱️ Емтихан режимі';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300';
+      }
+
+      startTimer();
+      renderQuizQuestion();
+      renderQuestionGrid();
+      switchView('quizView');
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      quizSession.timerInterval = setInterval(() => {
+        quizSession.secondsElapsed++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (quizSession.timerInterval) {
+        clearInterval(quizSession.timerInterval);
+        quizSession.timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timerDisplay').textContent = formatTime(quizSession.secondsElapsed);
+    }
+
+    function renderQuizQuestion() {
+      const total = quizSession.items.length;
+      const idx = quizSession.currentIndex;
+      const item = quizSession.items[idx];
+
+      document.getElementById('quizProgressText').textContent = `Сұрақ ${idx + 1} / ${total}`;
+      document.getElementById('quizProgressBar').style.width = `${((idx + 1) / total) * 100}%`;
+      document.getElementById('questionOriginalId').textContent = `Базадағы №${item.id} сұрақ`;
+      document.getElementById('questionText').textContent = item.question;
+
+      // Update Bookmark icon
+      const isBookmarked = appState.bookmarkIds.includes(item.id);
+      const bmBtn = document.getElementById('bookmarkBtn');
+      const bmIcon = document.getElementById('bookmarkIcon');
+      if (isBookmarked) {
+        bmBtn.classList.add('text-amber-500', 'border-amber-300', 'dark:border-amber-500/40', 'bg-amber-50', 'dark:bg-amber-500/10');
+        bmIcon.setAttribute('fill', 'currentColor');
+      } else {
+        bmBtn.classList.remove('text-amber-500', 'border-amber-300', 'dark:border-amber-500/40', 'bg-amber-50', 'dark:bg-amber-500/10');
+        bmIcon.setAttribute('fill', 'none');
+      }
+
+      // Render 5 options
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const isAnswered = item.userSelected !== null;
+      const isLearnMode = quizSession.mode === 'learn';
+
+      item.shuffledOptions.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        const isSelected = item.userSelected === optText;
+        const isCorrectOpt = optText === item.correctAnswer;
+
+        let baseStyle = 'w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 font-medium text-sm sm:text-base ';
+
+        if (isLearnMode && isAnswered) {
+          if (isCorrectOpt) {
+            baseStyle += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200';
+          } else if (isSelected && !isCorrectOpt) {
+            baseStyle += 'border-rose-500 bg-rose-50 dark:bg-rose-500/15 text-rose-900 dark:text-rose-200 animate-shake';
+          } else {
+            baseStyle += 'border-slate-200 dark:border-slate-800 opacity-55';
+          }
+        } else {
+          if (isSelected) {
+            baseStyle += 'border-indigo-600 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-900 dark:text-indigo-200 shadow-sm';
+          } else {
+            baseStyle += 'border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+          }
+        }
+
+        btn.className = baseStyle;
+        btn.disabled = isLearnMode && isAnswered;
+        btn.onclick = () => selectOption(optText);
+
+        let badgeClass = 'w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ';
+        if (isLearnMode && isAnswered && isCorrectOpt) {
+          badgeClass += 'bg-emerald-500 text-white';
+        } else if (isLearnMode && isAnswered && isSelected && !isCorrectOpt) {
+          badgeClass += 'bg-rose-500 text-white';
+        } else if (isSelected) {
+          badgeClass += 'bg-indigo-600 text-white';
+        } else {
+          badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        }
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letters[optIdx]}</span>
+          <span class="flex-1">${escapeHtml(optText)}</span>
+          ${isLearnMode && isAnswered && isCorrectOpt ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold text-sm">✓ Дұрыс</span>' : ''}
+          ${isLearnMode && isAnswered && isSelected && !isCorrectOpt ? '<span class="text-rose-600 dark:text-rose-400 font-bold text-sm">✕ Қате</span>' : ''}
+        `;
+        container.appendChild(btn);
+      });
+
+      // Instant Feedback Banner
+      const fbBanner = document.getElementById('feedbackBanner');
+      const fbMsg = document.getElementById('feedbackMessage');
+      if (isLearnMode && isAnswered) {
+        fbBanner.classList.remove('hidden');
+        if (item.userSelected === item.correctAnswer) {
+          fbBanner.className = 'rounded-2xl p-4 text-sm font-medium bg-emerald-100/80 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-500/30';
+          fbMsg.innerHTML = `<span>🎉 <strong>Тамаша!</strong> Жауабыңыз дұрыс.</span>`;
+        } else {
+          fbBanner.className = 'rounded-2xl p-4 text-sm font-medium bg-rose-100/80 dark:bg-rose-500/15 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-500/30';
+          fbMsg.innerHTML = `<span>💡 <strong>Дұрыс жауабы:</strong> ${escapeHtml(item.correctAnswer)}</span>`;
+        }
+      } else {
+        fbBanner.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtnText').textContent = idx === total - 1 ? 'Нәтижені көру' : 'Келесі';
+    }
+
+    function selectOption(optText) {
+      const item = quizSession.items[quizSession.currentIndex];
+      if (quizSession.mode === 'learn' && item.userSelected !== null) return;
+
+      item.userSelected = optText;
+      const isCorrect = optText === item.correctAnswer;
+
+      if (quizSession.mode === 'learn') {
+        if (isCorrect) {
+          quizSession.streak++;
+          playTone('correct');
+          appState.solvedIds[item.id] = true;
+          appState.mistakeIds = appState.mistakeIds.filter(id => id !== item.id);
+        } else {
+          quizSession.streak = 0;
+          playTone('wrong');
+          if (!appState.mistakeIds.includes(item.id)) {
+            appState.mistakeIds.push(item.id);
+          }
+        }
+        saveState();
+        updateStreakUI();
+      } else {
+        playTone('correct');
+      }
+
+      renderQuizQuestion();
+      renderQuestionGrid();
+    }
+
+    function updateStreakUI() {
+      const pill = document.getElementById('streakPill');
+      if (quizSession.streak >= 2) {
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+        document.getElementById('streakCount').textContent = quizSession.streak;
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+      }
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      let answeredCount = 0;
+
+      quizSession.items.forEach((item, idx) => {
+        if (item.userSelected !== null) answeredCount++;
+        const btn = document.createElement('button');
+        const isCurrent = idx === quizSession.currentIndex;
+
+        let cls = 'h-9 rounded-xl text-xs font-bold transition flex items-center justify-center ';
+        if (item.userSelected !== null) {
+          if (quizSession.mode === 'learn') {
+            cls += item.userSelected === item.correctAnswer
+              ? 'bg-emerald-500 text-white'
+              : 'bg-rose-500 text-white';
+          } else {
+            cls += 'bg-indigo-600 text-white';
+          }
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        }
+
+        if (isCurrent) {
+          cls += ' ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900';
+        }
+
+        btn.className = cls;
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          quizSession.currentIndex = idx;
+          renderQuizQuestion();
+          renderQuestionGrid();
+        };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('answeredCounter').textContent = `${answeredCount} / ${quizSession.items.length} жауап`;
+    }
+
+    function prevQuestion() {
+      if (quizSession.currentIndex > 0) {
+        quizSession.currentIndex--;
+        renderQuizQuestion();
+        renderQuestionGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (quizSession.currentIndex < quizSession.items.length - 1) {
+        quizSession.currentIndex++;
+        renderQuizQuestion();
+        renderQuestionGrid();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      const item = quizSession.items[quizSession.currentIndex];
+      const idx = appState.bookmarkIds.indexOf(item.id);
+      if (idx === -1) {
+        appState.bookmarkIds.push(item.id);
+        showToast('🔖 Сұрақ таңдаулыларға сақталды');
+      } else {
+        appState.bookmarkIds.splice(idx, 1);
+        showToast('Сұрақ таңдаулылардан алынды');
+      }
+      saveState();
+      renderQuizQuestion();
+    }
+
+    function confirmExitQuiz() {
+      openModal(
+        'Тесттен шығу',
+        'Ағымдағы тест аяқталмаған. Басты бетке оралғыңыз келе ме?',
+        () => goHome()
+      );
+    }
+
+    // =========================================================================
+    // FINISH QUIZ & ANALYTICS
+    // =========================================================================
+    function finishQuiz() {
+      stopTimer();
+      playTone('finish');
+
+      let correctCount = 0;
+      quizSession.items.forEach(item => {
+        const isCorrect = item.userSelected === item.correctAnswer;
+        if (isCorrect) {
+          correctCount++;
+          appState.solvedIds[item.id] = true;
+          appState.mistakeIds = appState.mistakeIds.filter(id => id !== item.id);
+        } else if (item.userSelected !== null) {
+          if (!appState.mistakeIds.includes(item.id)) {
+            appState.mistakeIds.push(item.id);
+          }
+        }
+      });
+
+      if (quizSession.type === 'section' && quizSession.sectionIndex !== null) {
+        const prevBest = appState.sectionBest[quizSession.sectionIndex] || 0;
+        if (correctCount > prevBest) {
+          appState.sectionBest[quizSession.sectionIndex] = correctCount;
+        }
+      }
+      saveState();
+
+      const total = quizSession.items.length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      document.getElementById('resScore').textContent = `${correctCount}/${total}`;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+      document.getElementById('resTime').textContent = formatTime(quizSession.secondsElapsed);
+      document.getElementById('resultSubtitle').textContent = quizSession.title;
+
+      let emoji = '🏆';
+      let gradeTitle = 'Өте жоғары нәтиже! Жарайсыз!';
+      if (pct < 50) {
+        emoji = '📚';
+        gradeTitle = 'Тағы біраз дайындалу керек!';
+      } else if (pct < 75) {
+        emoji = '👍';
+        gradeTitle = 'Жақсы нәтиже! Алға басыңыз!';
+      } else if (pct < 90) {
+        emoji = '🌟';
+        gradeTitle = 'Тамаша көрсеткіш!';
+      }
+
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultGradeTitle').textContent = gradeTitle;
+
+      const wrongCount = total - correctCount;
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      if (wrongCount > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `🔄 Қателерді қайта тапсыру (${wrongCount})`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      filterResults('all');
+      switchView('resultsView');
+    }
+
+    function filterResults(filterType) {
+      ['filterAllBtn', 'filterWrongBtn', 'filterCorrectBtn'].forEach(id => {
+        document.getElementById(id).className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700';
+      });
+      const activeId = filterType === 'all' ? 'filterAllBtn' : filterType === 'wrong' ? 'filterWrongBtn' : 'filterCorrectBtn';
+      document.getElementById(activeId).className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white';
+
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+
+      quizSession.items.forEach((item, idx) => {
+        const isCorrect = item.userSelected === item.correctAnswer;
+        if (filterType === 'wrong' && isCorrect) return;
+        if (filterType === 'correct' && !isCorrect) return;
+
+        const card = document.createElement('div');
+        card.className = `p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border ${isCorrect ? 'border-emerald-200 dark:border-emerald-500/30' : 'border-rose-200 dark:border-rose-500/30'} shadow-sm space-y-2`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-bold text-slate-400">#${idx + 1} (База №${item.id})</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300'}">
+              ${isCorrect ? '✓ Дұрыс' : '✕ Қате'}
+            </span>
+          </div>
+          <p class="font-semibold text-sm sm:text-base">${escapeHtml(item.question)}</p>
+          <div class="text-xs sm:text-sm space-y-1 pt-1">
+            <p class="${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+              Сіздің жауабыңыз: <strong>${item.userSelected ? escapeHtml(item.userSelected) : 'Жауап берілмеген'}</strong>
+            </p>
+            ${!isCorrect ? `<p class="text-emerald-600 dark:text-emerald-400">Дұрыс жауап: <strong>${escapeHtml(item.correctAnswer)}</strong></p>` : ''}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function retryCurrentMistakes() {
+      const wrongQs = quizSession.items
+        .filter(item => item.userSelected !== item.correctAnswer)
+        .map(item => QUESTIONS.find(q => q.id === item.id));
+
+      if (wrongQs.length === 0) return;
+      launchQuiz({
+        title: `Қателерді қайта тапсыру (${wrongQs.length} сұрақ)`,
+        type: 'retry',
+        sectionIndex: null,
+        questions: wrongQs
+      });
+    }
+
+    function restartSameQuiz() {
+      const sameQs = quizSession.items.map(item => QUESTIONS.find(q => q.id === item.id));
+      launchQuiz({
+        title: quizSession.title,
+        type: quizSession.type,
+        sectionIndex: quizSession.sectionIndex,
+        questions: sameQs
+      });
+    }
+
+    // =========================================================================
+    // STUDY BANK (ALL 400 QUESTIONS SEARCH & VIEW)
+    // =========================================================================
+    function openStudyBank() {
+      document.getElementById('studySearchInput').value = '';
+      document.getElementById('studySectionFilter').value = 'all';
+      renderStudyBank();
+      switchView('studyBankView');
+    }
+
+    function renderStudyBank() {
+      const query = document.getElementById('studySearchInput').value.trim().toLowerCase();
+      const secFilter = document.getElementById('studySectionFilter').value;
+      const container = document.getElementById('studyListContainer');
+      container.innerHTML = '';
+
+      let filtered = QUESTIONS;
+      if (secFilter !== 'all') {
+        const sIdx = parseInt(secFilter, 10);
+        filtered = filtered.slice(sIdx * 50, (sIdx + 1) * 50);
+      }
+
+      if (query) {
+        filtered = filtered.filter(q =>
+          q.question.toLowerCase().includes(query) ||
+          q.options.some(opt => opt.toLowerCase().includes(query)) ||
+          String(q.id) === query
+        );
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-500">Сұраныс бойынша сұрақ табылмады.</div>`;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      filtered.forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+              №${q.id} • Бөлім ${Math.ceil(q.id / 50)}
+            </span>
+            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">✓ Дұрыс жауап белгіленген</span>
+          </div>
+          <h4 class="font-bold text-sm sm:text-base">${escapeHtml(q.question)}</h4>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${q.options.map((opt, i) => `
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium ${i === 0
+                ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-500/40 font-bold'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}">
+                ${escapeHtml(opt)}
+              </span>
+            `).join('')}
+          </div>
+        `;
+        fragment.appendChild(card);
+      });
+      container.appendChild(fragment);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =========================================================================
+    // KEYBOARD SHORTCUTS (1-5 / A-E & Enter / Arrows)
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('quizView').classList.contains('hidden')) return;
+      if (!document.getElementById('confirmModal').classList.contains('hidden')) return;
+
+      const key = e.key.toLowerCase();
+      const item = quizSession.items[quizSession.currentIndex];
+      if (!item) return;
+
+      const keyMap = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3, '5': 4, 'e': 4 };
+      if (key in keyMap) {
+        const opt = item.shuffledOptions[keyMap[key]];
+        if (opt) selectOption(opt);
+      } else if (key === 'enter' || key === 'arrowright') {
+        e.preventDefault();
+        nextQuestion();
+      } else if (key === 'arrowleft') {
+        e.preventDefault();
+        prevQuestion();
+      }
+    });
+
+    // =========================================================================
+    // INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadState();
+      updateSoundUI();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
+```
